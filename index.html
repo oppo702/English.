@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Grammar Lesson</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&amp;family=Playfair+Display:wght@700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Tajawal', sans-serif; margin: 0; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #334155 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(251,191,36,0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, rgba(59,130,246,0.06) 0%, transparent 40%);
+      animation: slowDrift 20s ease-in-out infinite;
+    }
+    @keyframes slowDrift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-3%, 2%); }
+    }
+
+    .section-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .section-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .nav-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      box-shadow: 0 4px 16px rgba(251,191,36,0.3);
+    }
+    .nav-btn:not(.active) {
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      border-color: rgba(255,255,255,0.1);
+    }
+    .nav-btn:not(.active):hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    .example-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-right: 4px solid #f59e0b;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 12px 0;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .example-box.blue {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border-right-color: #3b82f6;
+    }
+    .example-box.green {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border-right-color: #22c55e;
+    }
+
+    .quiz-input {
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      width: 140px;
+      text-align: center;
+      transition: border-color 0.2s;
+      direction: ltr;
+      display: inline-block;
+    }
+    .quiz-input:focus { border-color: #3b82f6; outline: none; }
+    .quiz-input.correct { border-color: #22c55e; background: #f0fdf4; }
+    .quiz-input.wrong { border-color: #ef4444; background: #fef2f2; }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .table-grammar {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    .table-grammar th {
+      background: #1e293b;
+      color: #fbbf24;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .table-grammar td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .table-grammar tr:nth-child(even) td { background: #f8fafc; }
+    .table-grammar tr:last-child td { border-bottom: none; }
+
+    .fade-in { animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .scroll-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .scroll-nav::-webkit-scrollbar { display: none; }
+
+    .badge-student {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-block;
+    }
+
+    .note-box {
+      background: linear-gradient(135deg, #fdf4ff, #fae8ff);
+      border-right: 4px solid #a855f7;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+
+    .check-btn {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      padding: 10px 28px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      transition: all 0.25s;
+    }
+    .check-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.3); }
+  </style>
+  <script>
+    const defaultConfig = {
+      lesson_title: 'I Wonder What Happened',
+      class_name: '٥/١',
+      background_color: '#0f172a',
+      surface_color: '#ffffff',
+      text_color: '#334155',
+      primary_color: '#fbbf24',
+      secondary_color: '#3b82f6',
+      font_family: 'Tajawal',
+      font_size: 16
+    };
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const c = key => config[key] || defaultConfig[key];
+
+        document.getElementById('lessonTitle').textContent = c('lesson_title');
+        document.getElementById('className').textContent = 'الصف ' + c('class_name');
+
+        document.querySelectorAll('.section-card').forEach(el => {
+          el.style.background = c('surface_color');
+        });
+        document.querySelectorAll('.body-text').forEach(el => {
+          el.style.color = c('text_color');
+        });
+
+        const font = c('font_family');
+        const baseStack = 'Tajawal, sans-serif';
+        document.querySelectorAll('.main-font').forEach(el => {
+          el.style.fontFamily = `${font}, ${baseStack}`;
+        });
+
+        const baseSize = c('font_size');
+        document.querySelectorAll('.body-text').forEach(el => {
+          el.style.fontSize = `${baseSize}px`;
+        });
+        document.querySelectorAll('.heading-text').forEach(el => {
+          el.style.fontSize = `${baseSize * 1.5}px`;
+        });
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_color || defaultConfig.primary_color, set: v => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+          { get: () => config.secondary_color || defaultConfig.secondary_color, set: v => { config.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['lesson_title', config.lesson_title || defaultConfig.lesson_title],
+        ['class_name', config.class_name || defaultConfig.class_name]
+      ])
+    });
+  </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-50" style="overflow-x:hidden;">
+  <div class="w-full h-full overflow-auto" id="app">
+   <!-- HERO -->
+   <div class="hero-bg text-white relative" style="padding: 48px 24px 36px;">
+    <div class="max-w-3xl mx-auto text-center relative" style="z-index:1;">
+     <div class="badge-student mb-4">
+      إعداد وشرح: هوزن هادي شيخ الغنامة &amp; حارث البلوي
+     </div>
+     <h1 id="lessonTitle" class="font-display text-4xl md:text-5xl font-extrabold mb-3 main-font" dir="ltr" style="color:#fbbf24; letter-spacing:-0.5px;">I Wonder What Happened</h1>
+     <p id="className" class="text-lg text-slate-300 main-font">الصف ٥/١</p>
+     <p class="text-slate-400 mt-2 text-sm">درس شامل في القواعد الإنجليزية — مع شرح مبسّط وتمارين تفاعلية ✨</p>
+    </div>
+   </div><!-- NAV -->
+   <div class="sticky top-0 bg-slate-900/95 backdrop-blur-sm" style="z-index:50; padding:12px 0;">
+    <div class="scroll-nav flex gap-2 justify-start px-4 max-w-4xl mx-auto" style="direction:ltr;">
+     <button class="nav-btn active" onclick="showSection(0, this)">🎯 Objectives</button> <button class="nav-btn" onclick="showSection(1, this)">🔗 Conjunctions</button> <button class="nav-btn" onclick="showSection(2, this)">⏰ Time Clauses</button> <button class="nav-btn" onclick="showSection(3, this)">🔥 Intensifiers</button> <button class="nav-btn" onclick="showSection(4, this)">🔀 Conditionals</button> <button class="nav-btn" onclick="showSection(5, this)">⚡ Necessity</button> <button class="nav-btn" onclick="showSection(6, this)">📝 Exercise</button>
+    </div>
+   </div><!-- SECTIONS CONTAINER -->
+   <div class="max-w-3xl mx-auto px-4 py-8">
+    <!-- SECTION 0: OBJECTIVES -->
+    <div class="section fade-in" id="sec0">
+     <div class="section-card p-6 md:p-8">
+      <h2 class="heading-text text-2xl font-extrabold text-slate-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl">🎯</span> أهداف الدرس — Lesson Objectives</h2>
+      <div class="space-y-4">
+       <div class="flex gap-3 items-start body-text text-slate-600">
+        <span class="tag bg-blue-100 text-blue-700 mt-1">1</span>
+        <div><strong>استخدام الجمل المستقلة</strong> مع حروف العطف: and, but, or, so, yet<br><span class="text-xs text-slate-400">Use independent clauses with coordinating conjunctions</span>
+        </div>
+       </div>
+       <div class="flex gap-3 items-start body-text text-slate-600">
+        <span class="tag bg-green-100 text-green-700 mt-1">2</span>
+        <div><strong>كتابة جمل في الماضي</strong> باستخدام جمل زمنية تابعة (when, before, after...)<br><span class="text-xs text-slate-400">Write past sentences with dependent time clauses</span>
+        </div>
+       </div>
+       <div class="flex gap-3 items-start body-text text-slate-600">
+        <span class="tag bg-amber-100 text-amber-700 mt-1">3</span>
+        <div><strong>التعبير عن الحماس</strong> باستخدام أدوات التقوية والصفات<br><span class="text-xs text-slate-400">Express enthusiasm with intensifiers and adjectives</span>
+        </div>
+       </div>
+       <div class="flex gap-3 items-start body-text text-slate-600">
+        <span class="tag bg-purple-100 text-purple-700 mt-1">4</span>
+        <div><strong>استخدام الجمل الشرطية</strong> للتحدث عن السبب والنتيجة<br><span class="text-xs text-slate-400">Use conditional sentences for cause and result</span>
+        </div>
+       </div>
+       <div class="flex gap-3 items-start body-text text-slate-600">
+        <span class="tag bg-red-100 text-red-700 mt-1">5</span>
+        <div><strong>التعبير عن الضرورة</strong> وعدم الضرورة<br><span class="text-xs text-slate-400">Express necessity and lack of necessity</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- SECTION 1: INDEPENDENT CLAUSES -->
+    <div class="section fade-in hidden" id="sec1">
+     <div class="section-card p-6 md:p-8">
+      <h2 class="heading-text text-2xl font-extrabold text-slate-800 mb-2 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-xl">🔗</span> Independent Clauses with And, But, Or, So, Yet</h2>
+      <p class="body-text text-slate-500 mb-5">الجمل المستقلة مع حروف العطف</p>
+      <div class="body-text text-slate-700 leading-loose space-y-4">
+       <p>📌 <strong>الجملة المستقلة (Independent Clause)</strong> = جملة تعبّر عن فكرة كاملة وتقدر تقف لوحدها.</p>
+       <div class="example-box" dir="ltr" style="text-align:left;">
+        A meteorite crashed through their two-story house.
+       </div>
+       <p>📌 نقدر نربط جملتين مستقلتين بحروف العطف — ونضع <strong>فاصلة (,)</strong> قبل حرف العطف:</p>
+       <table class="table-grammar" dir="ltr">
+        <thead>
+         <tr>
+          <th>الحرف</th>
+          <th>المعنى</th>
+          <th>الاستخدام</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td><strong>and</strong></td>
+          <td>و</td>
+          <td>إضافة معلومة</td>
+         </tr>
+         <tr>
+          <td><strong>but</strong></td>
+          <td>لكن</td>
+          <td>تناقض</td>
+         </tr>
+         <tr>
+          <td><strong>or</strong></td>
+          <td>أو</td>
+          <td>خيار بديل</td>
+         </tr>
+         <tr>
+          <td><strong>so</strong></td>
+          <td>لذلك</td>
+          <td>نتيجة</td>
+         </tr>
+         <tr>
+          <td><strong>yet</strong></td>
+          <td>ومع ذلك</td>
+          <td>تناقض مفاجئ</td>
+         </tr>
+        </tbody>
+       </table>
+       <h3 class="font-bold text-lg mt-6 text-slate-800">🔍 أمثلة مع الشرح:</h3>
+       <div class="example-box blue" dir="ltr" style="text-align:left;">
+        Neighbors said they heard a terrific noise<span style="color:#ef4444;font-weight:800;">,</span> <strong>yet</strong> no one reported it to the police.<br><span style="font-size:13px;color:#64748b;">← سمعوا الصوت ومع ذلك ما أحد بلّغ!</span>
+       </div>
+       <div class="example-box blue" dir="ltr" style="text-align:left;">
+        Mr. and Mrs. Fausset's house was destroyed<span style="color:#ef4444;font-weight:800;">,</span> <strong>so</strong> they moved.<br><span style="font-size:13px;color:#64748b;">← البيت انهدم، لذلك انتقلوا</span>
+       </div>
+       <div class="example-box blue" dir="ltr" style="text-align:left;">
+        It was raining<span style="color:#ef4444;font-weight:800;">,</span> <strong>and</strong> the streets were wet.<br><span style="font-size:13px;color:#64748b;">← كانت تمطر والشوارع مبلّلة</span>
+       </div>
+      </div>
+      <div class="note-box mt-6">
+       <p class="font-bold text-purple-800 mb-1">💡 نصيحة مهمة</p>
+       <p class="text-purple-700 text-sm">لا تنسَ الفاصلة قبل حرف العطف عند ربط جملتين مستقلتين! هذه قاعدة أساسية في الكتابة.</p>
+      </div>
+     </div>
+    </div><!-- SECTION 2: TIME CLAUSES -->
+    <div class="section fade-in hidden" id="sec2">
+     <div class="section-card p-6 md:p-8">
+      <h2 class="heading-text text-2xl font-extrabold text-slate-800 mb-2 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center text-xl">⏰</span> Past with Dependent Time Clauses</h2>
+      <p class="body-text text-slate-500 mb-5">جمل الماضي مع الجمل الزمنية التابعة</p>
+      <div class="body-text text-slate-700 leading-loose space-y-4">
+       <p>📌 <strong>الجملة الزمنية التابعة (Dependent Time Clause)</strong> = جملة تبدأ بكلمة زمنية وما تقدر تقف لوحدها.</p>
+       <p>الكلمات الزمنية المستخدمة:</p>
+       <div class="flex flex-wrap gap-2 my-3" dir="ltr">
+        <span class="tag bg-green-100 text-green-800">when</span> <span class="tag bg-green-100 text-green-800">as soon as</span> <span class="tag bg-green-100 text-green-800">before</span> <span class="tag bg-green-100 text-green-800">after</span> <span class="tag bg-green-100 text-green-800">while</span> <span class="tag bg-green-100 text-green-800">until</span> <span class="tag bg-green-100 text-green-800">since</span>
+       </div>
+       <p>📌 إذا بدأت الجملة بالجملة الزمنية → نضع <strong>فاصلة</strong> بعدها:</p>
+       <div class="example-box green" dir="ltr" style="text-align:left;">
+        <strong>When</strong> they arrived home<span style="color:#ef4444;font-weight:800;">,</span> they discovered that a meteorite had crashed through the roof.<br><span style="font-size:13px;color:#64748b;">← لما وصلوا البيت، اكتشفوا إن نيزك اخترق السقف</span>
+       </div>
+       <div class="example-box green" dir="ltr" style="text-align:left;">
+        <strong>Before</strong> I heard the crash<span style="color:#ef4444;font-weight:800;">,</span> I had seen lights above me.<br><span style="font-size:13px;color:#64748b;">← قبل ما أسمع الصوت، كنت شايف أضواء فوقي</span>
+       </div>
+       <div class="example-box green" dir="ltr" style="text-align:left;">
+        <strong>While</strong> I was walking to work<span style="color:#ef4444;font-weight:800;">,</span> I heard people shouting.<br><span style="font-size:13px;color:#64748b;">← بينما كنت أمشي للشغل، سمعت ناس يصيحون</span>
+       </div>
+       <div class="note-box">
+        <p class="font-bold text-purple-800 mb-1">⚡ متى نستخدم كل زمن؟</p>
+        <p class="text-purple-700 text-sm"><strong>Past Simple</strong> = حدث انتهى<br><strong>Past Continuous (was/were + -ing)</strong> = حدث كان مستمر<br><strong>Past Perfect (had + past participle)</strong> = حدث صار قبل حدث ثاني في الماضي</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- SECTION 3: INTENSIFIERS -->
+    <div class="section fade-in hidden" id="sec3">
+     <div class="section-card p-6 md:p-8">
+      <h2 class="heading-text text-2xl font-extrabold text-slate-800 mb-2 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl">🔥</span> Intensifiers &amp; Adjectives</h2>
+      <p class="body-text text-slate-500 mb-5">التعبير عن الحماس بأدوات التقوية</p>
+      <div class="body-text text-slate-700 leading-loose space-y-4">
+       <p>📌 الصفات نوعين — وكل نوع له أدوات تقوية مختلفة:</p>
+       <table class="table-grammar" dir="ltr">
+        <thead>
+         <tr>
+          <th>النوع</th>
+          <th>أدوات التقوية</th>
+          <th>أمثلة على الصفات</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td><strong>Gradable</strong><br><span style="font-size:11px;">قابلة للتدرج</span></td>
+          <td><span style="color:#f59e0b;font-weight:700;">very / really / quite</span></td>
+          <td>scary, good, interesting, small, big</td>
+         </tr>
+         <tr>
+          <td><strong>Non-Gradable</strong><br><span style="font-size:11px;">مطلقة (أقصى درجة)</span></td>
+          <td><span style="color:#3b82f6;font-weight:700;">absolutely / really</span></td>
+          <td>terrifying, amazing, enormous, tiny, fantastic</td>
+         </tr>
+        </tbody>
+       </table>
+       <div class="example-box" dir="ltr" style="text-align:left;">
+        The movie was <strong>very</strong> scary. ✅<br>
+         The movie was <strong>absolutely</strong> terrifying. ✅<br><span style="text-decoration:line-through;color:#ef4444;">The movie was very terrifying.</span> ❌
+       </div>
+       <div class="note-box">
+        <p class="font-bold text-purple-800 mb-1">📝 ملاحظة مهمة عن really و quite</p>
+        <p class="text-purple-700 text-sm"><strong>really</strong> ← تستخدم مع <u>كلا النوعين</u> (really scary ✅ — really terrifying ✅)<br><strong>quite</strong> + صفة قابلة للتدرج = <em>"قليلاً"</em> (quite good = جيد شوي)<br><strong>quite</strong> + صفة مطلقة = <em>"تماماً"</em> (quite amazing = مدهش تماماً!)</p>
+       </div>
+       <h3 class="font-bold text-lg mt-4 text-slate-800">✏️ أمثلة إضافية:</h3>
+       <div class="example-box blue" dir="ltr" style="text-align:left;">
+        The view was <strong>absolutely</strong> amazing! 🏔️<br><span style="font-size:13px;color:#64748b;">← المنظر كان مدهش تماماً</span>
+       </div>
+       <div class="example-box blue" dir="ltr" style="text-align:left;">
+        The food was <strong>really</strong> good. 🍕<br><span style="font-size:13px;color:#64748b;">← الأكل كان لذيذ فعلاً</span>
+       </div>
+      </div>
+     </div>
+    </div><!-- SECTION 4: CONDITIONAL -->
+    <div class="section fade-in hidden" id="sec4">
+     <div class="section-card p-6 md:p-8">
+      <h2 class="heading-text text-2xl font-extrabold text-slate-800 mb-2 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl">🔀</span> Conditional Sentences</h2>
+      <p class="body-text text-slate-500 mb-5">الجمل الشرطية — السبب والنتيجة</p>
+      <div class="body-text text-slate-700 leading-loose space-y-4">
+       <p>📌 الجملة الشرطية تتكون من <strong>شرط (If clause)</strong> + <strong>نتيجة (Result clause)</strong>:</p>
+       <table class="table-grammar" dir="ltr">
+        <thead>
+         <tr>
+          <th>النوع</th>
+          <th>الشرط (If...)</th>
+          <th>النتيجة</th>
+          <th>الاستخدام</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td><strong>Zero</strong></td>
+          <td>If + present simple</td>
+          <td>present simple</td>
+          <td>حقائق ثابتة</td>
+         </tr>
+         <tr>
+          <td><strong>First</strong></td>
+          <td>If + present simple</td>
+          <td>will + verb</td>
+          <td>ممكن يصير بالمستقبل</td>
+         </tr>
+         <tr>
+          <td><strong>Second</strong></td>
+          <td>If + past simple</td>
+          <td>would + verb</td>
+          <td>خيالي / غير واقعي</td>
+         </tr>
+        </tbody>
+       </table>
+       <h3 class="font-bold text-lg mt-4 text-slate-800">🔍 أمثلة مع الشرح:</h3>
+       <div class="example-box" dir="ltr" style="text-align:left;">
+        <strong>Zero:</strong> If you heat water to 100°C, it boils.<br><span style="font-size:13px;color:#64748b;">← حقيقة علمية ثابتة</span>
+       </div>
+       <div class="example-box blue" dir="ltr" style="text-align:left;">
+        <strong>First:</strong> If it rains tomorrow, I <strong>will</strong> stay home.<br><span style="font-size:13px;color:#64748b;">← ممكن يمطر فعلاً</span>
+       </div>
+       <div class="example-box green" dir="ltr" style="text-align:left;">
+        <strong>Second:</strong> If I <strong>had</strong> a million dollars, I <strong>would</strong> travel the world.<br><span style="font-size:13px;color:#64748b;">← ما عندي مليون، بس لو عندي...</span>
+       </div>
+       <div class="note-box">
+        <p class="font-bold text-purple-800 mb-1">💡 تذكّر</p>
+        <p class="text-purple-700 text-sm">إذا بدأت الجملة بـ If → نحط فاصلة قبل النتيجة. لكن إذا بدأنا بالنتيجة → ما نحتاج فاصلة.</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- SECTION 5: NECESSITY -->
+    <div class="section fade-in hidden" id="sec5">
+     <div class="section-card p-6 md:p-8">
+      <h2 class="heading-text text-2xl font-extrabold text-slate-800 mb-2 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-xl">⚡</span> Necessity &amp; Lack of Necessity</h2>
+      <p class="body-text text-slate-500 mb-5">التعبير عن الضرورة وعدم الضرورة</p>
+      <div class="body-text text-slate-700 leading-loose space-y-4">
+       <table class="table-grammar" dir="ltr">
+        <thead>
+         <tr>
+          <th>التعبير</th>
+          <th>المعنى</th>
+          <th>مثال</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td><strong>must / have to</strong></td>
+          <td>لازم (ضروري)</td>
+          <td>You <strong>must</strong> wear a seatbelt.</td>
+         </tr>
+         <tr>
+          <td><strong>need to</strong></td>
+          <td>تحتاج</td>
+          <td>I <strong>need to</strong> study tonight.</td>
+         </tr>
+         <tr>
+          <td><strong>don't have to</strong></td>
+          <td>مو لازم (اختياري)</td>
+          <td>You <strong>don't have to</strong> come early.</td>
+         </tr>
+         <tr>
+          <td><strong>don't need to</strong></td>
+          <td>ما تحتاج</td>
+          <td>You <strong>don't need to</strong> bring food.</td>
+         </tr>
+         <tr>
+          <td><strong>must not</strong></td>
+          <td>ممنوع!</td>
+          <td>You <strong>must not</strong> use your phone.</td>
+         </tr>
+        </tbody>
+       </table>
+       <div class="note-box">
+        <p class="font-bold text-purple-800 mb-1">⚠️ انتبه للفرق!</p>
+        <p class="text-purple-700 text-sm"><strong>don't have to</strong> = مو لازم (بس لو تبي تسويها عادي) ← اختياري<br><strong>must not</strong> = ممنوع! لا تسويها! ← حظر تام</p>
+       </div>
+       <h3 class="font-bold text-lg mt-4 text-slate-800">🔍 أمثلة:</h3>
+       <div class="example-box" dir="ltr" style="text-align:left;">
+        You <strong>have to</strong> show your ID at the airport. 🛫<br><span style="font-size:13px;color:#64748b;">← لازم تبيّن هويتك بالمطار</span>
+       </div>
+       <div class="example-box blue" dir="ltr" style="text-align:left;">
+        You <strong>don't have to</strong> wear a suit to school.<br><span style="font-size:13px;color:#64748b;">← مو لازم تلبس بدلة (اختياري)</span>
+       </div>
+       <div class="example-box green" dir="ltr" style="text-align:left;">
+        You <strong>must not</strong> cheat on the exam! 🚫<br><span style="font-size:13px;color:#64748b;">← ممنوع تغش!</span>
+       </div>
+      </div>
+     </div>
+    </div><!-- SECTION 6: EXERCISE -->
+    <div class="section fade-in hidden" id="sec6">
+     <div class="section-card p-6 md:p-8">
+      <h2 class="heading-text text-2xl font-extrabold text-slate-800 mb-2 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center text-xl">📝</span> Exercise A: Witness Report</h2>
+      <p class="body-text text-slate-500 mb-5">أكمل تقرير الشاهد بالصيغة الصحيحة للفعل في الماضي</p>
+      <div id="quizArea" class="body-text text-slate-700 leading-[2.8] text-[15px]" dir="ltr" style="text-align:left;">
+      </div>
+      <div class="flex flex-wrap gap-3 mt-6 items-center">
+       <button class="check-btn" onclick="checkAnswers()"> <span class="flex items-center gap-2">تحقق من الإجابات ✓</span> </button> <button class="check-btn" style="background:linear-gradient(135deg,#64748b,#475569);" onclick="resetQuiz()">إعادة</button> <span id="scoreDisplay" class="text-lg font-bold text-slate-600 mr-3"></span>
+      </div>
+     </div>
+    </div>
+   </div><!-- FOOTER -->
+   <div class="text-center py-8 text-slate-400 text-sm">
+    <p>إعداد وشرح الطالبان: <strong class="text-slate-600">هوزن هادي شيخ الغنامة</strong> و <strong class="text-slate-600">حارث البلوي</strong></p>
+    <p class="mt-1">الصف ٥/١ ممتاز 🌟</p>
+   </div>
+  </div>
+  <script>
+  // Section navigation
+  function showSection(idx, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+    document.getElementById('sec' + idx).classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('app').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Quiz data
+  const quizData = [
+    { num: 1, before: "While I", after: "to work,", answer: "was walking" },
+    { num: 2, before: "I", after: "a lot of people shouting and then I heard a very loud crash.", answer: "heard" },
+    { num: 3, before: "Before I heard the crash, I", after: "lights above me", answer: "had seen" },
+    { num: 4, before: "and I", after: "a humming sound.", answer: "had heard" },
+    { num: 5, before: "When I", after: "at the park,", answer: "arrived" },
+    { num: 6, before: "a really large crowd", after: "around something", answer: "had gathered" },
+    { num: 7, before: "which", after: "out of the sky.", answer: "had fallen" },
+    { num: 8, before: "People", after: "quite terrified", answer: "were" },
+    { num: 9, before: "because they", after: "anything like that before.", answer: "had never seen" },
+    { num: 10, before: "Some people", after: "the police", answer: "called" },
+    { num: 11, before: "and some other people", after: "away.", answer: "ran" },
+    { num: 12, before: "Before I saw that the object was man-made, I", after: "the object was a UFO.", answer: "thought" },
+    { num: 13, before: "When I saw that the object was made from metal, I", after: "that it", answer: "realized" },
+    { num: 14, before: "", after: "probably part of a weather balloon or a satellite.", answer: "was" }
+  ];
+
+  function buildQuiz() {
+    const area = document.getElementById('quizArea');
+    let html = '<p>';
+    quizData.forEach(q => {
+      html += `${q.before} <span class="inline-flex items-center gap-1"><span class="text-xs font-bold text-blue-500">(${q.num})</span><input type="text" class="quiz-input" id="q${q.num}" autocomplete="off" spellcheck="false"></span> ${q.after} `;
+    });
+    html += '</p>';
+    area.innerHTML = html;
+  }
+
+  function checkAnswers() {
+    let score = 0;
+    quizData.forEach(q => {
+      const input = document.getElementById('q' + q.num);
+      const val = input.value.trim().toLowerCase();
+      const correct = q.answer.toLowerCase();
+      if (val === correct) {
+        input.classList.remove('wrong');
+        input.classList.add('correct');
+        score++;
+      } else {
+        input.classList.remove('correct');
+        input.classList.add('wrong');
+        input.title = q.answer;
+      }
+    });
+    const el = document.getElementById('scoreDisplay');
+    el.textContent = `${score} / ${quizData.length}`;
+    el.style.color = score === quizData.length ? '#22c55e' : score >= 10 ? '#f59e0b' : '#ef4444';
+  }
+
+  function resetQuiz() {
+    quizData.forEach(q => {
+      const input = document.getElementById('q' + q.num);
+      input.value = '';
+      input.classList.remove('correct', 'wrong');
+      input.title = '';
+    });
+    document.getElementById('scoreDisplay').textContent = '';
+  }
+
+  buildQuiz();
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9eec2e5f83a52cf9',t:'MTc3NjYwNDU1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
